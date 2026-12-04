@@ -15,4 +15,12 @@ export class InMemoryTareasRepository
   async listar(): Promise<Tarea[]> {
     return [...this.tareas];
   }
+
+  async buscarPorId(id: string): Promise<Tarea | undefined> {
+    for (const tarea of this.tareas) {
+      if (tarea.id === id) {
+        return tarea;
+      }
+    }
+  }
 }

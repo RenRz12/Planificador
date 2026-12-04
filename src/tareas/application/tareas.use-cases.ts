@@ -31,3 +31,21 @@ export class ListarTareasUseCase {
     return this.repository.listar();
   }
 }
+
+@Injectable()
+export class CompletarTareaUseCase {
+  constructor(
+    @Inject(TAREAS_REPOSITORY)
+    private readonly repository: TareasRepository,
+  ) {}
+
+async ejecutar(id: string): Promise<Tarea | undefined> {
+  const tarea = await this.repository.buscarPorId(id);
+
+  if (tarea) {
+    tarea.estado = "COMPLETADA";
+  }
+
+  return tarea;
+  }
+}
