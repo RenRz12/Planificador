@@ -23,4 +23,14 @@ export class InMemoryTareasRepository
       }
     }
   }
+  
+  async eliminar(id: string): Promise<Tarea | undefined> {
+    for (let i = 0; i < this.tareas.length; i++) {
+      if (this.tareas[i].id === id) {
+        const tarea = this.tareas[i]
+        this.tareas.splice(i, 1);
+        return tarea;
+      }
+    }
+  }
 }

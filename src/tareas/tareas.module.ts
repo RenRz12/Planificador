@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
-import { CrearTareaUseCase } from './application/tareas.use-cases';
-import { ListarTareasUseCase } from './application/tareas.use-cases';
-import { CompletarTareaUseCase } from './application/tareas.use-cases';
+import { CrearTareaUseCase, CompletarTareaUseCase, 
+    EliminarTareaUseCase, ListarTareasUseCase } from './application/tareas.use-cases';
 import { TAREAS_REPOSITORY } from './domain/tareas.repository';
 import { InMemoryTareasRepository } from './infrastructure/in-memory-tareas.repository';
 import { TareasController } from './presentation/tareas.controller';
@@ -12,6 +11,7 @@ import { TareasController } from './presentation/tareas.controller';
         CrearTareaUseCase,
         ListarTareasUseCase,
         CompletarTareaUseCase,
+        EliminarTareaUseCase,
         {
             provide: TAREAS_REPOSITORY,
             useClass: InMemoryTareasRepository

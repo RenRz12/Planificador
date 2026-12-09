@@ -1,3 +1,5 @@
+import { BadRequestException } from '@nestjs/common';
+
 export type EstadoTarea =
   | "PENDIENTE"
   | "EN_PROGRESO"
@@ -10,7 +12,7 @@ export class Tarea {
     public estado: EstadoTarea = "PENDIENTE",
   ) {
     if (!titulo.trim()) {
-      throw new Error("El título es obligatorio");
+      throw new BadRequestException("El título es obligatorio");
     }
   }
 }

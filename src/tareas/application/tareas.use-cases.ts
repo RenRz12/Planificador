@@ -49,3 +49,15 @@ async ejecutar(id: string): Promise<Tarea | undefined> {
   return tarea;
   }
 }
+
+@Injectable()
+export class EliminarTareaUseCase {
+  constructor(
+    @Inject(TAREAS_REPOSITORY)
+    private readonly repository: TareasRepository
+  ) {}
+
+  async ejecutar(id: string): Promise<Tarea | undefined> {
+    return this.repository.eliminar(id);
+  }
+}
