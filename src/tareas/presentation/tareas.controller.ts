@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Post, Param, Patch, NotFoundException, Delete } from '@nestjs/common';
 import { Tarea } from '../domain/tarea'
 import { CompletarTareaUseCase, CrearTareaUseCase, EliminarTareaUseCase, ListarTareasUseCase } from '../application/tareas.use-cases';
+import { CrearTareaDto } from './dto/crear-tarea.dto';
 
 @Controller('/tareas')
 export class TareasController {
@@ -17,8 +18,8 @@ export class TareasController {
     }
 
     @Post() 
-    crear(@Body('titulo') titulo: string): Promise<Tarea> {
-        return this.crearTareas.ejecutar(titulo);
+    crear(@Body() dto: CrearTareaDto): Promise<Tarea> {
+        return this.crearTareas.ejecutar(dto.titulo);
     }
 
     @Patch(':id/completar')
