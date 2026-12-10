@@ -1,0 +1,24 @@
+.tarea-item {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+    gap: 1rem;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-inline: auto;
+    width: 80%;
+    box-sizing: border-box;
+}
+
+
+.tarea-item__info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tarea-item__acciones {
+  display: flex;
+  gap: 0.5rem;
+}
